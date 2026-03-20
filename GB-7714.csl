@@ -36,7 +36,6 @@
     </terms>
   </locale>
   
-  <!-- 作者宏：中文姓首字母大写，英文全大写 -->
   <macro name="author">
     <choose>
       <if lang="zh">
@@ -60,12 +59,10 @@
     </choose>
   </macro>
 
-  <!-- 题名 -->
   <macro name="title">
     <text variable="title"/>
   </macro>
 
-  <!-- 译者等 -->
   <macro name="secondary-contributors">
     <names variable="translator" prefix=". ">
       <name>
@@ -77,7 +74,6 @@
     </names>
   </macro>
 
-  <!-- 版本 -->
   <macro name="edition">
     <choose>
       <if is-numeric="edition">
@@ -123,7 +119,6 @@
     </choose>
   </macro>
 
-  <!-- 主体布局宏 -->
   <macro name="entry-layout">
     <group delimiter=". ">
       <text macro="author"/>
@@ -133,21 +128,14 @@
           <text macro="secondary-contributors"/>
         </if>
       </choose>
-      <group delimiter=". ">
-        <text macro="edition"/>
-        <group delimiter=": ">
-          <text variable="publisher-place"/>
-          <text variable="publisher"/>
-        </group>
-      </group>
+      <text macro="edition"/>
+      <text macro="publisher"/>
       <date variable="issued">
         <date-part name="year"/>
       </date>
       <text variable="volume" prefix=": "/>
       <text variable="page" prefix=": "/>
-      <group delimiter="/">
-        <text macro="type-id"/>
-      </group>
+      <text macro="type-id"/>
     </group>
   </macro>
 
